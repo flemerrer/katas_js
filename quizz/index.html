@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quizz</title>
+    <script type="module" src="./scripts/startQuizz.js" defer></script>
+</head>
+<body>
+
+<div id="quizz" class="card">
+    <h1>Quick Quizz</h1>
+    <div id="core">
+    <p id="prompt"></p>
+    <ol>
+    </ol>
+    </div>
+    <p>score : <span id="score">0</span></p>
+</div>
+
+</body>
+</html>
+
+<style>
+
+    * {
+        --brown: #4A2C2C;
+        --yellow: #FEF857;
+    }
+
+    body {
+        font-family: sans-serif;
+        background: navajowhite;
+    }
+
+    .card {
+        width: 300px;
+        min-height: 400px;
+        margin: 100px auto;
+        border: 5px solid var(--brown);
+        padding: 1rem;
+        border-radius: 25px;
+        box-shadow: 5px 5px 0 var(--brown);
+        background: #FF9205;
+        color: white;
+        text-align: center;
+    }
+
+    p {
+        font-weight: 600;
+    }
+
+    ol {
+        display: grid;
+        justify-content: center;
+        gap: 1rem;
+        padding: 0;
+    }
+
+    li {
+        list-style: none;
+        border: 2px solid var(--yellow);
+        max-width: 300px;
+        padding: .5rem 1rem;
+        border-radius: 15px;
+        font-weight: 500;
+    }
+
+    li:hover {
+        border: 2px solid var(--yellow);
+        background: var(--yellow);
+        color: var(--brown);
+        cursor: pointer;
+    }
+
+    .delay {
+        opacity: .5;
+    }
+
+    .underline {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 2px;
+    }
+
+    button {
+        padding: .5rem 1rem;
+        color: var(--brown);
+        font-weight: 600;
+        background: var(--yellow);
+        border: 2px solid var(--yellow);
+        background: var(--yellow);
+        cursor: pointer;
+        border-radius: 15px;
+    }
+
+</style>

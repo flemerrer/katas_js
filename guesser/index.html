@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guesser</title>
+</head>
+<body>
+<h1>Jeu de devinette</h1>
+<p id="phrase"></p>
+<h2>Nombre de tentatives restantes : <span id="tries"></span></h2>
+<ul id="touch"></ul>
+<button type="button" id="reset">Recommencer</button>
+<script>
+    const phrase = document.getElementById("phrase");
+    const display = document.querySelector('h2')
+    const triesDisplay = document.getElementById("tries");
+    const touch = document.getElementById("touch");
+
+    const alphabet = [...'abcdefghijklmnopqrstuvwxyz'];
+    const secret = "mer il et fou"
+    let discovered = [...secret.replace(/[a-zA-Z0-9]/g, "_")];
+    let triesNb = 5;
+
+    function printRevealedLetters() {
+        let reveal = ""
+        discovered.forEach(l => reveal += l)
+        phrase.innerText = reveal
+        if (!reveal.includes('_')) {
+            display.textContent = "Gagné !"
+            display.style.color = "green"
+            touch.remove()
+        }
+    }
+
+    function refreshTries() {
+        triesNb--
+        triesDisplay.textContent = triesNb;
+        if (triesNb < 1) {
+            display.textContent = "Perdu."
+            display.style.color = "red"
+            touch.remove()
+        }
+    }
+
+    function reveal(letter) {
+        let indices = []
+        for (let i = 0; i < secret.length; i++) {
+            if (secret[i] === letter) indices.push(i);
+        }
+        indices.forEach(i => {
+            discovered[i] = letter.toUpperCase()
+        })
+        printRevealedLetters()
+    }
+
+    function updateColor(e, color) {
+        e.target.style.background = "white"
+        e.target.style.color = "red"
+        e.target.style.border = `1px solid ${color}`
+        e.target.style.borderTop = `2px solid ${color}`
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        printRevealedLetters();
+        triesDisplay.textContent = triesNb
+        alphabet.forEach((l, i) => {
+            const li = document.createElement("li")
+            const button = document.createElement("button")
+            li.appendChild(button)
+            button.id = i
+            button.textContent = l.toUpperCase()
+            button.addEventListener("click", e => {
+                e.preventDefault()
+                const letter = alphabet[e.target.id]
+                if (secret.includes(letter)) {
+                    updateColor(e, "red");
+                    reveal(letter);
+                } else {
+                    updateColor(e, "red");
+                    refreshTries();
+                }
+            })
+            touch.appendChild(li)
+        })
+    })
+
+    document.getElementById("reset").addEventListener("click", () => {
+        window.location.reload()
+    })
+
+</script>
+</body>
+</html>
+
+<style>
+    body {
+        margin: auto;
+        text-align: center;
+    }
+
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 4px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    button {
+        border: 1px solid grey;
+        padding: 2px 4px;
+        background-color: grey;
+        color: white;
+        border-bottom: 2px solid black;
+        min-width: 20px;
+        border-radius: 4px;
+    }
+
+    button:active {
+        border: 1px solid grey;
+        border-top: 2px solid grey;
+        color: grey;
+        background: white;
+    }
+
+    #reset {
+        padding: 4px 8px;
+    }
+
+</style>
